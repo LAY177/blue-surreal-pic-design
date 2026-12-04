@@ -1,0 +1,9 @@
+# Research sample covers: other creators' posts on Xiaohongshu.
+# Not redistributed here — rebuild locally with `python3 scripts/fetch_covers.py`.
+references/sources/covers/
+
+# Local output
+out/
+*.pyc
+__pycache__/
+.DS_Store
