@@ -45,7 +45,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/lay_qiu/blue-surreal-pic-design.git \
+git clone https://github.com/LAY177/blue-surreal-pic-design.git \
   ~/.workbuddy/skills/blue-surreal-pic-design
 
 # Claude Code 用户改路径即可：
@@ -151,4 +151,4 @@ examples/                       两张实测 4K 成图
 
 ## License
 
-MIT © 2026 lay_qiu — 见 [LICENSE](LICENSE)。
+MIT © 2026 LAY177 (lay_qiu) — 见 [LICENSE](LICENSE)。

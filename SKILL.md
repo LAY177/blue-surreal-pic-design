@@ -172,4 +172,4 @@ description: |
 - 逐张分析：`references/research/01-visual-analysis.md`
 - 封面样本：`references/sources/covers/`（本地副本，**不随仓库分发**；用 `python3 scripts/fetch_covers.py` 按上面的 URL 重建）
 - 复现命令：`python3 scripts/fetch_covers.py && python3 scripts/analyze_covers.py && python3 scripts/analyze_composition.py`
-- 仓库：https://github.com/lay_qiu/blue-surreal-pic-design （MIT，安装与设计说明见 `README.md`）
+- 仓库：https://github.com/LAY177/blue-surreal-pic-design （MIT，安装与设计说明见 `README.md`）
