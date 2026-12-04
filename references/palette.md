@@ -52,7 +52,13 @@
 
 ---
 
-## 三、明度结构模板（直接写进提示词的说法）
+## 三、明度结构模板（写进提示词的说法）
+
+> ⚠️ **下表里的百分比只用于事后核对成图，永远不要写进提示词。**
+> 实测过三次：写 `80% of the frame in near-black` / `deep navy field occupying 75%`，模型会把它理解成"整图降低曝光"，
+> 连最亮的那块一起压暗，`top1_bright` 从 0.785 掉到 0.488，画面变灰糊。
+> **暗是结果，不是指令。** 提示词里只描述**中间调在哪一档**和**亮块要烧到多亮**，剩下的交给模型。
+> 完整失败记录见 `prompt-compiler.md` 第 3.1 节。
 
 | 结构 | 暗场 | 中调 | 亮部 | 适用配方 |
 |------|------|------|------|---------|
@@ -60,11 +66,13 @@
 | **B · 雾中陷落** | 35% | 45% | 20% | 02 蓝调地平线、04 悬浮物 |
 | **C · 冰白** | 8% | 30% | 62% | 05 材质抽象、07 克莱因蓝 |
 
-写提示词时用可执行的说法，不要写"低饱和高级感"：
+写提示词时用可执行的说法，不要写"低饱和高级感"，也不要写百分比：
 
-- A：`deep navy field occupying 75% of the frame, a single small luminous area at 7% of the canvas, no mid-tone wash`
+- A：`the frame sits in blue hour, not deep night, the <material> still holds a visible blue-grey tone; a single small luminous area, no bigger than a tenth of the canvas, burns to near-white while everything else stays blue shadow, no flat grey mid-tone wash`
 - B：`mid-tone haze dominating, silhouettes only in the two bottom corners, bright band confined to the horizon`
 - C：`near-white field, blue concentrated in a single vertical band, shadow never darker than deep navy`
+
+判断 A 是否做到位，看 `check_style.py` 的三个数：`top1_bright ≥ 0.55`（亮块真亮）、`mean_v` 落在该配方区间（不是越暗越好）、`dark_share` 高但不等于 `mean_v` 低。
 
 ---
 
@@ -73,7 +81,7 @@
 | 用户说 | 落到的 token | 不要做的 |
 |--------|-------------|---------|
 | 蓝调 / 蓝调时刻 / blue hour | `deep` + `hour` + `haze` | 不要加紫色 |
-| 午夜 / 深夜 / 静谧 | `ink` + `deep`，暗场 ≥ 75% | 不要把天空提亮 |
+| 午夜 / 深夜 / 静谧 | `ink` + `deep`，成图暗场约 75%（口径是**结果**，不是提示词里的数字） | 不要把天空提亮，也不要写"暗场 75%" |
 | 雪 / 冰 / 极地 | `pale` + `white` 做亮部，`deep` 做剪影 | 不要用纯白满版 |
 | 海 / 湖 / 水面 | `hour` 做反光，`ink` 做水体 | 不要画波浪细节 |
 | 雾 / 朦胧 / 空气感 | `haze` 做过渡，`pale` 做雾顶 | 不要整体加模糊 |

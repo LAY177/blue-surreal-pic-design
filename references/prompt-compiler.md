@@ -95,6 +95,8 @@ no text, no watermark, no logo, no UI, no phone mockup, no faces, no cartoon, no
 
 样本本身也证明这点：50 张的平均明度是 **0.55**，中位 0.58——它们一点都不黑，黑的是"亮块以外的地方"。
 
+> `palette.md` 第 3 节的结构示范已同步改成本写法。任何形如"暗场占 75%"的提示词片段都是旧版本，见到就删。
+
 ### 3.2 **[实测校正] 用"最亮 1% 必须烧到近白"代替"高对比"**
 
 写 `high contrast` 没用；写 `the bright zone must burn to near-white #FFFFFF while the rest stays blue shadow` 有用。
